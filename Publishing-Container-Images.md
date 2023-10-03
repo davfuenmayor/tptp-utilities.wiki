@@ -19,7 +19,7 @@ Public repositories can be created only in the *us-east-1* region (take note of 
 + Before uploading an image to its corresponding ECR repository we first need to tag it. For private repos: \
 `docker tag <local-image-name>:<version> <aws-account-number>.dkr.ecr.<aws-region>.amazonaws.com/<image-name>:<version>` \
 For public repos (see note on registry aliases below): \
-`docker tag <local-image-name>:<version> public.ecr.aws/<registry-alias>/<image-name>:<version>` \
+`docker tag <local-image-name>:<version> public.ecr.aws/<registry-alias>/<image-name>:<version>`
 + Then we can push to the repo (in case of authorization error see note below). For private repos: \
 `docker push <aws-account-number>.dkr.ecr.<aws-region>.amazonaws.com/<image-name>:<version>` \
 For public repos (see note on registry aliases below): \
