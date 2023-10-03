@@ -22,7 +22,7 @@ For public repos (see note on registry aliases below): \
 `docker tag <local-image-name>:<version> public.ecr.aws/<registry-alias>/<image-name>:<version>` \
 + Then we can push to the repo (in case of authorization error see note below). For private repos: \
 `docker push <aws-account-number>.dkr.ecr.<aws-region>.amazonaws.com/<image-name>:<version>` \
-For public repos: \
+For public repos (see note on registry aliases below): \
 `docker push public.ecr.aws/<registry-alias>/<image-name>:<version>`
 + More info on using [Docker push](https://docs.aws.amazon.com/AmazonECR/latest/userguide/docker-push-ecr-image.html)
 
