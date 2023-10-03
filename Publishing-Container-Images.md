@@ -2,7 +2,7 @@
 
 ### General Infos
 
-+ To build a docker image run the command (from the directory where the Dockerfile/Containerfile resides): `docker build -t <image-name> .` (See [build options](https://docs.docker.com/engine/reference/commandline/image_build/)
++ To build a docker image run the command (from the directory where the Dockerfile/Containerfile resides): `docker build -t <image-name> .` See [build options](https://docs.docker.com/engine/reference/commandline/image_build/)
 + Run the container image locally using the [Docker run](https://docs.docker.com/engine/reference/commandline/run/) command: `docker run -it <image-name>`
 
 ### Deployment to container registry (ECR)
