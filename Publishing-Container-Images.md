@@ -10,7 +10,7 @@
 As mentioned before, we deploy our container images to AWS container registry [ECR](https://aws.amazon.com/ecr/).
 The idea is that for each image (prover, component, etc) we will create a *repository* in ECR. We can employ, for instance, as naming convention for repositories: `<repo-name> = <image-name> = tptp/<local-image_name>` (where `<local-image-name>` is the name of the container image in your computer as rendered by `docker images`).
 
-The procedure varies slightly depending whether our repository is public or private.
+The procedure varies slightly depending whether our repository is public or private. We will be working with [these ECR repositories](https://us-east-1.console.aws.amazon.com/ecr/repositories?region=us-east-1.: 
 + We can create repositories using the the AWS CLI. To create a private repository (in your default region): \
 `aws ecr create-repository --repository-name <repo-name>` \
 Public repositories can be created only in the *us-east-1* region (take note of the _registry alias_ in the returned _repositoryUri_ having the form `public.ecr.aws/<registry-alias>/<repo-name>)` \
