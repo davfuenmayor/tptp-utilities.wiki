@@ -13,7 +13,7 @@ The idea is that for each image (prover, component, etc) we will create a *repos
 The procedure varies slightly depending whether our repository is public or private.
 + We can create repositories using the the AWS CLI. To create a private repository (in your default region): \
 `aws ecr create-repository --repository-name <repo-name>` \
-Public repositories can be created only in the *us-east-1* region: \
+Public repositories can be created only in the *us-east-1* region (take note of the _registry alias_ in the returned _repositoryUri_ `public.ecr.aws/<registry-alias>/<repo-name>)` \
 `aws ecr-public create-repository --repository-name <repo-name> --region us-east-1`
 + Alternatively we can use the web console for [private](https://docs.aws.amazon.com/AmazonECR/latest/userguide/repository-create.html) or [public](https://docs.aws.amazon.com/AmazonECR/latest/public/public-repository-create.html) repos.
 + Before uploading an image to its corresponding ECR repository we first need to tag it. For private repos: \
