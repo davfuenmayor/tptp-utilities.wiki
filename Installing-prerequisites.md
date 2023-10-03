@@ -22,8 +22,11 @@
 We need a central place, i.e. a *container registry*, where we will upload/share our built Docker images. Well-known container registries for _public_ images are, for instance, [Docker Hub](https://hub.docker.com) or AWS [ECR public](https://docs.aws.amazon.com/AmazonECR/latest/public/what-is-ecr.html). We can also deploy our own *private* container images to a *private* repository in AWS [ECR](https://docs.aws.amazon.com/AmazonECR/latest/userguide/what-is-ecr.html). 
 In the examples below we will employ AWS ECR.
 The idea is that for each image (prover, component, etc) we will have a *repository* (name format: `tptp/<image-name>`). We will later see how to create repositories.
-+ A first step is to authenticate the Podman/Docker to the ECR registry, so we can later run docker *tag/push* commands. This works slightly different for public vs. private ECR repositories.
+
+A first step is to authenticate the Podman/Docker to the ECR registry, so we can later run docker *tag/push* commands. This works slightly different for public vs. private ECR repositories.
+
 For public repositories: \
-`aws ecr-public get-login-password --region us-east-1 | docker login --username AWS --password-stdin public.ecr.aws` \
+`aws ecr-public get-login-password --region us-east-1 | docker login --username AWS --password-stdin public.ecr.aws`
+
 For private repositories: \
 `aws ecr get-login-password --region <your-aws-region> | docker login --username AWS --password-stdin <your-account-number>.dkr.ecr.<your-aws-region>.amazonaws.com`
