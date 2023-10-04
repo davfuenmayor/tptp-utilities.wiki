@@ -49,4 +49,4 @@ The procedure varies slightly depending whether our repository is public or priv
 A default alias is associated with your public registry once your first public repository is created. The registry alias is displayed as a prefix to the repository name in the repository URI. A custom alias can be requested on the Registry settings page.
 
 #### (Sometimes required) Authenticate Docker CLI to ECR registry
-When trying to push to an image repository, Docker might complain that `Your authorization token has expired.` We need to (re)authenticate. See for this the previous Wiki page.
+When trying to push to an image repository, Docker might complain that `Your authorization token has expired.` We need to (re)authenticate. See for this the [Installing Prerequisites page](Installing-prerequisites#3-connecting-podmandocker-to-the-container-registry-ecr).
