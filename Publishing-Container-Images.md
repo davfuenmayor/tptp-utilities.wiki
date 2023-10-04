@@ -1,9 +1,18 @@
 #### (Important: Before starting make sure you have installed the prerequisites. See corresponding wiki page.)
 
-### General Infos
+### Building and running containers
 
-+ To build a docker image run the command (from the directory where the Dockerfile/Containerfile resides): `docker build -t <image-name> .` See [build options](https://docs.docker.com/engine/reference/commandline/image_build/)
-+ Run the container image locally using the [Docker run](https://docs.docker.com/engine/reference/commandline/run/) command: `docker run -it <image-name>`
++ To build a docker image run the command (from the directory where the Dockerfile/Containerfile resides): \
+`docker build -t <image-name> .` \
+See [build options](https://docs.docker.com/engine/reference/commandline/image_build/)
++ Run the container image locally using the [Docker run](https://docs.docker.com/engine/reference/commandline/run/) command.
+    - To run in interactive mode (executes Dockerfile's entrypoint) use: \
+`docker run -it <image-name>`
+    - To run in detached mode (e.g. as a server) use: \
+`docker run -it <image-name>`
+For further functionalities (mapping ports, volumes, etc.) have a look at the corresponding Docker documentation.
++ Log into a running container ((use `docker ps` to get the corresponding <CONTAINER-ID>) \
+`docker exec -it <CONTAINER-ID> bash`
 
 ### Deployment to container registry (ECR)
 
