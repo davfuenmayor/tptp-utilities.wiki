@@ -22,9 +22,9 @@ microk8s kubectl apply -f service.yaml
 microk8s kubectl apply -f ingress.yaml
 ```
 
-#### Step by step deployment
-+ Storage Volumes: create the corresponding [persistent volume claims](https://kubernetes.io/docs/concepts/storage/persistent-volumes/) (only if they don't exist already!) \
- `microk8s kubectl apply -f pvc.yaml`
+#### Storage Volumes 
+Create the corresponding [persistent volume claims](https://kubernetes.io/docs/concepts/storage/persistent-volumes/) (only if they don't exist already!) \
+ `microk8s kubectl apply -f pvc.yaml` \
 The corresponding file `pvc.yaml` is shown below for convenience:
 ```yaml
 apiVersion: v1
@@ -71,8 +71,10 @@ spec:
     requests:
       storage: 1Gi
 ```
-+ Deployment: create the corresponding [deployment](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/) \
- `microk8s kubectl apply -f deployment.yaml`
+
+#### Deployment
+Create the corresponding [deployment](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/) \
+ `microk8s kubectl apply -f deployment.yaml` \
 The corresponding file `deployment.yaml` is shown below for convenience:
 ```yaml
 apiVersion: v1
@@ -154,5 +156,6 @@ spec:
         persistentVolumeClaim:
           claimName: sandbox-claim
 ```
-+ Service
-+ Ingress
+
+#### Service
+#### Ingress
