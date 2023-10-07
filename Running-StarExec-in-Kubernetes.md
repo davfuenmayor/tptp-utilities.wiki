@@ -27,7 +27,7 @@ You can deploy everything at once (in particular if you have not done so already
 microk8s kubectl apply -f pvc.yaml
 microk8s kubectl apply -f deployment.yaml
 microk8s kubectl apply -f service.yaml
-#microk8s kubectl apply -f ingress.yaml
+# microk8s kubectl apply -f ingress.yaml # work in progress
 ```
 
 #### Storage Volumes 
