@@ -93,7 +93,6 @@ data:
         cp -a ${dir}/. ${dir}-init/
     fi
     done
-    exit 0
 ---
 apiVersion: apps/v1
 kind: Deployment
