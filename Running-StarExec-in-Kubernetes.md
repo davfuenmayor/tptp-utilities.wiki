@@ -7,11 +7,22 @@
 
 ### Push StarExec container image to a registry
 + Unless stated otherwise you can assume uploaded StarExec images (among related others) to exist in this [public AWS-ECR registry](https://gallery.ecr.aws/o3t8t9c0/)
-+ The URI of the latest working StarExec image is thus: public.ecr.aws/o3t8t9c0/starexec:latest
++ The URI of the latest working StarExec image is thus: `public.ecr.aws/o3t8t9c0/starexec:latest`
 + To upload a new (version of) StarExec image follow the instructions in the corresponding [Wiki page](Publishing-Container-Images)
 
-### Deploy StarExec to a cluster
 
+### Deploy StarExec using Kubernetes
+
+#### All-at-once 'smoke test' deployment
+You can deploy everything at once (in particular if you have not done so already). See next section for explanations.
+```bash
+microk8s kubectl apply -f pvc.yaml
+microk8s kubectl apply -f deployment.yaml
+microk8s kubectl apply -f service.yaml
+microk8s kubectl apply -f ingress.yaml
+```
+
+#### Step by step deployment
 + Storage Volumes: create the corresponding [persistent volume claims](https://kubernetes.io/docs/concepts/storage/persistent-volumes/) (only if they don't exist already!) \
  `microk8s kubectl apply -f pvc.yaml`
 The corresponding file `pvc.yaml` is shown below for convenience:
