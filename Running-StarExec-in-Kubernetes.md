@@ -75,7 +75,7 @@ spec:
 #### Deployment
 Create the corresponding [deployment](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/) \
  `microk8s kubectl apply -f deployment.yaml` \
-The corresponding file `deployment.yaml` is shown below for convenience:
+The corresponding file `deployment.yaml` is shown below for convenience (note that we use an [init container](https://kubernetes.io/docs/concepts/workloads/pods/init-containers/) to initialize the volumes):
 ```yaml
 apiVersion: v1
 kind: ConfigMap
@@ -157,4 +157,47 @@ spec:
 ```
 
 #### Service
+Create the corresponding [service](https://kubernetes.io/docs/concepts/services-networking/service/) \
+ `microk8s kubectl apply -f service.yaml` \
+The corresponding file `service.yaml` is shown below for convenience:
+```yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: starexec-service
+spec:
+  selector:
+    app: starexec
+  ports:
+    - name: http
+      protocol: TCP
+      port: 80
+      targetPort: 80
+    - name: https
+      protocol: TCP
+      port: 443
+      targetPort: 443
+  type: LoadBalancer
+```
 #### Ingress
+We can **optionally** create an [ingress](https://kubernetes.io/docs/concepts/services-networking/ingress/).
+First we need to make sure that the microk8s ingress plugin is enabled: `microk8s enable ingress`. Then execute: \
+ `microk8s kubectl apply -f ingress.yaml` \
+The corresponding file `ingress.yaml` is **work in progress**:
+```yaml
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: http-ingress
+spec:
+  rules:
+  - http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: starexec-service
+            port:
+              number: 80
+```
