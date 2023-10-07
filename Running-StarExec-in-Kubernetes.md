@@ -12,6 +12,7 @@
 
 
 ### Deploy StarExec using Kubernetes
+**Important**: Check the IP of your running StarExec instance in the kubernetes dashboard (under 'Services'). Make sure to elicit the **endpoint** IP address of the service (and not merely the ClusterIP).  After successful deployment you should be able to access StarExec under say `10.152.183.65/starexec/`
 
 #### All-at-once 'smoke test' deployment
 You can deploy everything at once (in particular if you have not done so already). See next section for explanations.
