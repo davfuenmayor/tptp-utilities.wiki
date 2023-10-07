@@ -185,7 +185,6 @@ spec:
       protocol: TCP
       port: 443
       targetPort: 443
-  type: LoadBalancer
 ```
 #### Ingress
 We can **optionally** create an [ingress](https://kubernetes.io/docs/concepts/services-networking/ingress/).
