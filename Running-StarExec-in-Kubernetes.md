@@ -1,18 +1,25 @@
+### Push StarExec container image to a registry
++ Unless stated otherwise you can assume uploaded StarExec images (among related others) to exist in this [public AWS-ECR registry](https://gallery.ecr.aws/o3t8t9c0/)
++ The URI of the latest working StarExec image is thus: `public.ecr.aws/o3t8t9c0/starexec:latest`
++ To upload a new (version of) StarExec image follow the instructions in the corresponding [Wiki page](Publishing-Container-Images)
+
 ### Setting up Kubernetes
 + Install **microk8s**
     - In Linux follow [this tutorial](https://microk8s.io/docs/getting-started)
     - In other OS follow any of the [relevant tutorials](https://microk8s.io/docs/install-alternatives)
 + **Tip:** Export your current configuration (aka. *kubeconfig*) to a file (e.g. `microk8s-config`). You can refer to this file when asked for authentication tokens (e.g. when accessing the dashboard). \
 `microk8s kubectl config view --raw > ~/.kube/microk8s-config`
-
-### Push StarExec container image to a registry
-+ Unless stated otherwise you can assume uploaded StarExec images (among related others) to exist in this [public AWS-ECR registry](https://gallery.ecr.aws/o3t8t9c0/)
-+ The URI of the latest working StarExec image is thus: `public.ecr.aws/o3t8t9c0/starexec:latest`
-+ To upload a new (version of) StarExec image follow the instructions in the corresponding [Wiki page](Publishing-Container-Images)
++ Inspect status
+    - Everything currently running on kubernetes (on all namespaces) \
+`microk8s kubectl get all -A`
+    - All services currently running on kubernetes (on all namespaces) \
+`microk8s kubectl get service -A`
+    - All services currently running on kubernetes (on default namespace) \
+`microk8s kubectl get service`
 
 
 ### Deploy StarExec using Kubernetes
-**Important**: Check the IP of your running StarExec instance in the kubernetes dashboard (under 'Services'). Make sure to elicit the **endpoint** IP address of the service (and not merely the ClusterIP).  After successful deployment you should be able to access StarExec under say `10.152.183.65/starexec/`
+**Important**: Check the currently runIP of your running StarExec instance in the kubernetes dashboard (under 'Services'). Make sure to elicit the **endpoint** IP address of the service (and not merely the ClusterIP).  After successful deployment you should be able to access StarExec under say `10.152.183.65/starexec/`
 
 #### All-at-once 'smoke test' deployment
 You can deploy everything at once (in particular if you have not done so already). See next section for explanations.
